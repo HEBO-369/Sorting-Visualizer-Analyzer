@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hebo Sorting Visualizer</title>
+    <script src="GSAP/gsap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="app.js" href="app.js">
+    
+
+</head>
+<body>
+    <div class="controls">
+        <input type="file" id="fileInput" accept=".txt" style="display: none;">
+        <button id="uploadBtn" style="margin-left: 10px; cursor: pointer;">txt file</button>
+        <input type="text" id="arrayInput" placeholder="Enter array e.g: 45, 12, 80, 25, 60">
+        <button onclick="startVisualizer()">Visualize</button>
+        <button onclick="openReport()" style="background-color: darkcyan;">Report</button>
+    </div>
+    <div class="algorithm-selector">
+        <label for="algorithm">Choose an algorithm:</label>
+        <select id="algorithm">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+            <option value="heap">Heap Sort</option>
+        </select>
+    </div>
+    <div class="speed-control">
+        <label for="speedSlider">Speed:</label>
+        <input type="range" id="speedSlider" min="0.2" max="20" value="1" step="0.1">
+        <span id="speedValue">1.0x</span>
+    </div>
+    <div class="container">
+    <div class="flair flair--25"></div>
+    <div class="nav light">
+        <button id="play">play()</button>
+        <button id="pause">pause()</button>
+        <button id="resume">resume()</button>
+        <button id="reverse">reverse()</button>
+        <button id="restart">restart()</button>
+    </div>
+
+    </div>
+            <div>
+                (Comparisons): <span id="compDisplay">0</span> | 
+                (Swaps): <span id="swapDisplay">0</span>
+        </div>
+
+    <div id="vizContainer" class="viz-container">
+
+    </div>
+
+
+
+
+
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
